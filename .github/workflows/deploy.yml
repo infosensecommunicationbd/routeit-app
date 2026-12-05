@@ -1,0 +1,68 @@
+name: Deploy Frontend
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Configure SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+
+      - name: Upload dist to EC2 (retry)
+        run: |
+          for i in 1 2 3; do
+            echo "Upload attempt $i..."
+            scp -i ~/.ssh/id_rsa \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=20 \
+              -o ServerAliveInterval=15 \
+              -o ServerAliveCountMax=3 \
+              -r dist/* ubuntu@54.153.112.190:/var/www/routeit/frontend/dist/ && break
+            if [ "$i" -eq 3 ]; then
+              echo "Upload failed after 3 attempts"
+              exit 1
+            fi
+            sleep 10
+          done
+
+      - name: Reload nginx (retry)
+        run: |
+          for i in 1 2 3; do
+            echo "Reload attempt $i..."
+            ssh -i ~/.ssh/id_rsa \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=20 \
+              -o ServerAliveInterval=15 \
+              -o ServerAliveCountMax=3 \
+              ubuntu@54.153.112.190 "sudo systemctl restart nginx && sudo systemctl is-active nginx" && break
+            if [ "$i" -eq 3 ]; then
+              echo "Nginx reload failed after 3 attempts"
+              exit 1
+            fi
+            sleep 10
+          done

@@ -1,0 +1,2325 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+
+@theme {
+  /* Destructive / error red. Single source for the required-field mark
+     (components/common/RequiredMark.tsx). References the Tailwind palette
+     so it never drifts from the reds used elsewhere. */
+  --color-destructive: var(--color-red-500);
+}
+
+/* Dark surfaces get the softer shade — same convention as the dark-mode
+   text-red-600/700 overrides further down (#f87171 = red-400). Keyed on bare
+   .dark-mode so portaled modals (wrapped in a plain .dark-mode div) are
+   covered too. */
+.dark-mode {
+  --color-destructive: var(--color-red-400);
+}
+
+/* Shared button sizing for landing and auth ctas */
+:root {
+  --routeit-btn-radius: 15px;
+}
+
+.app-sentence-case .uppercase,
+.app-sentence-case .lowercase,
+.app-sentence-case .capitalize {
+  text-transform: none !important;
+}
+
+/* Prevent input text from overflowing containers */
+input, textarea, select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-ui {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  white-space: nowrap;
+  line-height: 1;
+  border-radius: var(--routeit-btn-radius);
+}
+
+.btn-ui-lg {
+  height: 54px;
+  min-height: 54px;
+}
+
+.btn-ui-md {
+  height: 46px;
+  min-height: 46px;
+}
+
+.btn-ui-sm {
+  height: 38px;
+  min-height: 38px;
+}
+
+.btn-ui > svg {
+  flex-shrink: 0;
+}
+
+/* Shared typography normalization */
+.app-sentence-case {
+  --routeit-text-eyebrow: 0.76rem;
+  --routeit-text-xs: 0.81rem;
+  --routeit-text-sm: 0.94rem;
+}
+
+.app-sentence-case [class~="text-xs"] {
+  font-size: var(--routeit-text-xs);
+  line-height: 1.45;
+}
+
+.app-sentence-case [class~="text-sm"] {
+  font-size: var(--routeit-text-sm);
+  line-height: 1.5;
+}
+
+.app-sentence-case .text-\[11px\] {
+  font-size: var(--routeit-text-eyebrow);
+  line-height: 1.4;
+}
+
+.app-sentence-case .text-\[12px\] {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* Dashboard density system */
+.dashboard-shell {
+  --dash-h1: 1.4rem;
+  --dash-h2: 1.05rem;
+  --dash-h3: 1rem;
+  --dash-text-sm: 0.86rem;
+  --dash-text-xs: 0.77rem;
+  --dash-accent: #2548ab;
+  --dash-accent-strong: #1a3278;
+  --dash-accent-soft: #dbe7ff;
+  --dash-accent-rgb: 37 72 171;
+}
+
+.dashboard-shell.dashboard-density-cozy {
+  --dash-h1: 1.55rem;
+  --dash-h2: 1.12rem;
+  --dash-h3: 1.03rem;
+  --dash-text-sm: 0.9rem;
+  --dash-text-xs: 0.8rem;
+}
+
+.dashboard-shell [class~="text-3xl"] {
+  font-size: calc(var(--dash-h1) + 0.3rem);
+  line-height: 1.18;
+}
+
+.dashboard-shell [class~="text-2xl"] {
+  font-size: var(--dash-h1);
+  line-height: 1.22;
+}
+
+.dashboard-shell [class~="text-xl"] {
+  font-size: var(--dash-h2);
+  line-height: 1.28;
+}
+
+.dashboard-shell [class~="text-lg"] {
+  font-size: var(--dash-h3);
+  line-height: 1.32;
+}
+
+.dashboard-shell [class~="text-sm"] {
+  font-size: var(--dash-text-sm);
+  line-height: 1.35;
+}
+
+.dashboard-shell [class~="text-xs"] {
+  font-size: var(--dash-text-xs);
+  line-height: 1.3;
+}
+
+.dashboard-shell .text-\[11px\] {
+  font-size: calc(var(--dash-text-xs) + 0.02rem);
+  line-height: 1.38;
+}
+
+.dashboard-shell .text-\[12px\] {
+  font-size: calc(var(--dash-text-xs) + 0.08rem);
+  line-height: 1.42;
+}
+
+.dashboard-shell .text-\[13px\] {
+  font-size: calc(var(--dash-text-sm) + 0.02rem);
+  line-height: 1.44;
+}
+
+.dashboard-shell [class~="rounded-2xl"] {
+  border-radius: 0.9rem;
+}
+
+.dashboard-shell [class~="rounded-xl"] {
+  border-radius: 0.75rem;
+}
+
+.dashboard-shell [class~="p-6"] {
+  padding: 1.1rem;
+}
+
+.dashboard-shell [class~="p-5"] {
+  padding: 0.95rem;
+}
+
+.dashboard-shell [class~="p-4"] {
+  padding: 0.8rem;
+}
+
+.dashboard-shell [class~="px-6"] {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.dashboard-shell [class~="py-4"] {
+  padding-top: 0.72rem;
+  padding-bottom: 0.72rem;
+}
+
+.dashboard-shell [class~="py-3"] {
+  padding-top: 0.62rem;
+  padding-bottom: 0.62rem;
+}
+
+.dashboard-shell table th,
+.dashboard-shell table td {
+  padding-top: 0.58rem !important;
+  padding-bottom: 0.58rem !important;
+}
+
+.dashboard-shell .dashboard-content {
+  scrollbar-gutter: stable;
+}
+
+.dashboard-shell .dashboard-page {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Make all dashboard modals wider (full-width style) */
+.dashboard-shell [class~="fixed"][class~="inset-0"] > [class~="w-full"] {
+  max-width: min(92vw, 56rem) !important;
+}
+
+.dashboard-shell [class~="fixed"][class~="inset-0"] > .order-detail-modal-shell {
+  max-width: min(96vw, 96rem) !important;
+}
+
+/* Keep Leaflet map below modal overlays (z-50 = 50) */
+.leaflet-container {
+  z-index: 0 !important;
+}
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 1 !important;
+}
+
+.dashboard-shell .dashboard-nav-item {
+  border: 1px solid transparent;
+}
+
+.dashboard-shell .dashboard-nav-item .dashboard-nav-icon {
+  color: #64748b;
+}
+
+.dashboard-shell .dashboard-nav-item:hover .dashboard-nav-icon {
+  color: #334155;
+}
+
+.dashboard-shell .dashboard-nav-active:hover .dashboard-nav-icon {
+  color: #ffffff;
+}
+
+.dashboard-shell .dashboard-nav-active {
+  color: #ffffff;
+  border-color: transparent;
+  background: var(--dash-accent);
+  box-shadow: 0 2px 8px -2px rgb(var(--dash-accent-rgb) / 0.5);
+}
+
+.dashboard-shell .dashboard-nav-active::before {
+  display: none;
+}
+
+.dashboard-shell .dashboard-nav-active .dashboard-nav-icon {
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.dashboard-shell .dashboard-nav-active .dashboard-nav-label {
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.dashboard-shell .dashboard-nav-item.dashboard-nav-item-collapsed.dashboard-nav-active::before {
+  display: none;
+}
+
+.dashboard-shell .dashboard-nav-item.dashboard-nav-item-collapsed.dashboard-nav-active {
+  background: var(--dash-accent);
+  border-color: transparent;
+}
+
+.dashboard-shell .dashboard-accent-badge {
+  background-color: var(--dash-accent);
+}
+
+.dashboard-shell .dashboard-accent-avatar {
+  background-image: linear-gradient(135deg, var(--dash-accent), var(--dash-accent-strong));
+}
+
+.dashboard-shell .dashboard-accent-link {
+  color: var(--dash-accent);
+}
+
+.dashboard-shell .dashboard-accent-link:hover {
+  color: var(--dash-accent-strong);
+}
+
+.dashboard-shell .dashboard-search-input:focus {
+  border-color: rgb(var(--dash-accent-rgb) / 0.45);
+  box-shadow: 0 0 0 2px rgb(var(--dash-accent-rgb) / 0.15);
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="bg-[#2548AB]"] {
+  background-color: var(--dash-accent) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="bg-[#2548AB]/10"] {
+  background-color: rgb(var(--dash-accent-rgb) / 0.1) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="bg-[#2548AB]/5"] {
+  background-color: rgb(var(--dash-accent-rgb) / 0.05) !important;
+}
+
+/* Two navy hover shades are in use across the app; both must follow the theme,
+   or a themed button snaps back to Routeit navy the moment it is hovered. */
+:is(.dashboard-shell, .brand-shell) [class~="hover:bg-[#1a3278]"]:hover,
+:is(.dashboard-shell, .brand-shell) [class~="hover:bg-[#1e3d8f]"]:hover {
+  background-color: var(--dash-accent-strong) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="text-[#2548AB]"] {
+  color: var(--dash-accent) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="text-[#2548AB]/40"] {
+  color: rgb(var(--dash-accent-rgb) / 0.4) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="text-[#2548AB]/50"] {
+  color: rgb(var(--dash-accent-rgb) / 0.5) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="hover:text-[#1a3278]"]:hover {
+  color: var(--dash-accent-strong) !important;
+}
+
+/* Soft-accent chip — icon tiles and "Default" badges (Addresses, etc.).
+ * The light fill (--dash-accent-soft, ~#dbe7ff) reads as near-white in dark
+ * mode, so swap to a translucent-accent fill with a brightened glyph so the
+ * icon/label keeps its contrast instead of washing out. */
+.dash-accent-chip {
+  background-color: var(--dash-accent-soft);
+  color: var(--dash-accent);
+}
+.dashboard-shell.dark-mode .dash-accent-chip,
+.admin-shell.dark-mode .dash-accent-chip,
+.routeit-auth-dark .dash-accent-chip {
+  background-color: rgb(var(--dash-accent-rgb) / 0.22);
+  color: #bcd2ff;
+}
+
+/* Accent icon tile (e.g. the Addresses editor location pin). Light mode
+ * keeps the soft tint; the translucent dark-mode chip fill read as washed
+ * out, so here dark mode uses a solid dark-blue accent gradient with a
+ * white glyph and a soft accent glow so the tile reads as a deliberate,
+ * glowing accent badge instead of a faint wash. */
+.dash-accent-icon {
+  background-color: var(--dash-accent-soft);
+  color: var(--dash-accent);
+}
+.dashboard-shell.dark-mode .dash-accent-icon,
+.admin-shell.dark-mode .dash-accent-icon,
+.routeit-auth-dark .dash-accent-icon {
+  background-color: var(--dash-accent);
+  background-image: linear-gradient(135deg, var(--dash-accent), var(--dash-accent-strong));
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgb(var(--dash-accent-rgb) / 0.55), 0 0 16px 2px rgb(var(--dash-accent-rgb) / 0.45);
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="border-[#2548AB]"] {
+  border-color: var(--dash-accent) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="border-[#2548AB]/20"] {
+  border-color: rgb(var(--dash-accent-rgb) / 0.2) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="border-[#2548AB]/30"] {
+  border-color: rgb(var(--dash-accent-rgb) / 0.3) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="border-[#2548AB]/40"] {
+  border-color: rgb(var(--dash-accent-rgb) / 0.4) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="focus:border-[#2548AB]"]:focus {
+  border-color: var(--dash-accent) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="focus:border-[#2548AB]/40"]:focus {
+  border-color: rgb(var(--dash-accent-rgb) / 0.4) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="from-[#2548AB]"] {
+  --tw-gradient-from: var(--dash-accent) !important;
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position)) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="to-[#1a3278]"],
+:is(.dashboard-shell, .brand-shell) [class~="to-[#3b6de0]"] {
+  --tw-gradient-to: var(--dash-accent-strong) !important;
+}
+
+.dashboard-shell button:focus,
+.dashboard-shell input:focus,
+.dashboard-shell select:focus,
+.dashboard-shell textarea:focus {
+  border-color: rgb(var(--dash-accent-rgb) / 0.45);
+}
+
+.dashboard-shell :focus-visible {
+  outline: 2px solid rgb(var(--dash-accent-rgb) / 0.35);
+  outline-offset: 2px;
+}
+
+/* ── Shared responsive tables ── */
+.routeit-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  /* `auto` (not `visible`): next to `overflow-x: auto` the block axis is
+     coerced to `auto` anyway, so declare it honestly. A vertical scrollbar
+     now appears ONLY when the table is genuinely taller than a constrained
+     container — auto-height tables (drivers, payouts, …) that fit their rows
+     show no vertical bar. We intentionally drop `scrollbar-gutter: stable
+     both-edges`, which reserved empty gutters on both edges and rendered as a
+     phantom right-edge scrollbar even on a 4-row list that fit the page. */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.routeit-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.routeit-table th,
+.routeit-table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ── Frozen action column ──
+   The trailing "Action" column stays pinned to the right edge so it
+   remains reachable on wide tables that overflow horizontally. The cell
+   inherits its row's background (set opaquely just below) so it mirrors
+   the default / hover / selected / highlighted states instead of letting
+   scrolling content show through. A soft left edge separates it from the
+   columns sliding underneath. `:where()` keeps the row-background base at
+   zero specificity so the row's own state classes still win. */
+:where(.routeit-table) tbody tr {
+  background-color: #ffffff;
+}
+.routeit-action-col {
+  position: sticky;
+  right: 0;
+  background-color: inherit;
+  box-shadow: -7px 0 9px -7px rgba(15, 23, 42, 0.12);
+}
+.routeit-table tbody .routeit-action-col {
+  z-index: 1;
+}
+.routeit-table thead .routeit-action-col {
+  z-index: 12;
+}
+
+/* Dark mode: rows sit on the panel surface; hover is handled below.
+   Kept at zero specificity (`:where`) so a row's selected/highlighted
+   tint classes still take precedence. */
+:where(.dashboard-shell.dark-mode, .admin-shell.dark-mode) :where(.routeit-table) tbody tr {
+  background-color: #1e293b;
+}
+.dashboard-shell.dark-mode .routeit-action-col,
+.admin-shell.dark-mode .routeit-action-col {
+  box-shadow: -7px 0 10px -7px rgba(0, 0, 0, 0.45);
+}
+
+.routeit-table .truncate,
+.routeit-datatable table .truncate {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+}
+
+.routeit-table [class*="line-clamp-"],
+.routeit-datatable table [class*="line-clamp-"] {
+  display: block !important;
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+}
+
+/* ── DataTable scrollbar ── */
+.routeit-table-scroll::-webkit-scrollbar,
+.routeit-datatable ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.routeit-table-scroll::-webkit-scrollbar-track,
+.routeit-datatable ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.routeit-table-scroll::-webkit-scrollbar-thumb,
+.routeit-datatable ::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 3px;
+}
+
+.routeit-table-scroll::-webkit-scrollbar-thumb:hover,
+.routeit-datatable ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes toastSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: toastSlideUp 0.35s ease-out; }
+
+/* Setup guide card: the words ease in when the step changes. */
+@keyframes setupCoachIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-setup-coach-in { animation: setupCoachIn 0.3s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-setup-coach-in { animation: none; }
+}
+
+@keyframes shrinkWidth {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+.animate-shrink-width { animation: shrinkWidth 8s linear forwards; }
+
+@media (max-width: 1023px) {
+  .dashboard-shell [class~="text-3xl"] {
+    font-size: 1.6rem;
+  }
+
+  .dashboard-shell [class~="text-2xl"] {
+    font-size: 1.28rem;
+  }
+
+  .dashboard-shell [class~="p-6"] {
+    padding: 0.95rem;
+  }
+
+  .dashboard-shell [class~="p-5"] {
+    padding: 0.85rem;
+  }
+}
+
+/* ── Custom checkbox styling ── */
+.dashboard-shell input[type="checkbox"]:not(.sr-only) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.375rem;
+  background-color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.dashboard-shell input[type="checkbox"]:not(.sr-only):hover {
+  border-color: var(--dash-accent, #2548AB);
+}
+
+.dashboard-shell input[type="checkbox"]:not(.sr-only):checked {
+  background-color: var(--dash-accent, #2548AB);
+  border-color: var(--dash-accent, #2548AB);
+}
+
+.dashboard-shell input[type="checkbox"]:not(.sr-only):checked::after {
+  content: '';
+  display: block;
+  width: 0.3rem;
+  height: 0.55rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) translateX(-0.5px) translateY(-0.5px);
+}
+
+.dashboard-shell input[type="checkbox"]:not(.sr-only):focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--dash-accent-rgb, 37 72 171) / 0.2);
+}
+
+/* Dark mode checkbox */
+.dashboard-shell.dark-mode input[type="checkbox"]:not(.sr-only) {
+  background-color: #0f172a !important;
+  border-color: #475569 !important;
+}
+
+.dashboard-shell.dark-mode input[type="checkbox"]:not(.sr-only):hover {
+  border-color: var(--dash-accent, #2548AB) !important;
+}
+
+.dashboard-shell.dark-mode input[type="checkbox"]:not(.sr-only):checked {
+  background-color: var(--dash-accent, #2548AB) !important;
+  border-color: var(--dash-accent, #2548AB) !important;
+}
+
+/* Button contrast guards in light mode */
+.dashboard-shell button[class~="bg-[#2548AB]"],
+.dashboard-shell a[class~="bg-[#2548AB]"] {
+  color: #ffffff !important;
+}
+
+.dashboard-shell:not(.dark-mode) button[class~="bg-white"][class~="text-white"],
+.dashboard-shell:not(.dark-mode) a[class~="bg-white"][class~="text-white"] {
+  color: #1f2937 !important;
+}
+
+.dashboard-shell:not(.dark-mode) button[class~="bg-gray-50"][class~="text-white"],
+.dashboard-shell:not(.dark-mode) a[class~="bg-gray-50"][class~="text-white"],
+.dashboard-shell:not(.dark-mode) button[class~="bg-gray-100"][class~="text-white"],
+.dashboard-shell:not(.dark-mode) a[class~="bg-gray-100"][class~="text-white"] {
+  color: #334155 !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   LIGHT MODE TEXT — darken grays for better readability
+   ═══════════════════════════════════════════════════ */
+
+/* Labels, secondary info: gray-500 → gray-700 (#374151) */
+.dashboard-shell:not(.dark-mode) [class~="text-gray-500"] {
+  color: #374151 !important;
+}
+
+/* Body / description text: gray-600 → gray-800 (#1f2937) */
+.dashboard-shell:not(.dark-mode) [class~="text-gray-600"] {
+  color: #1f2937 !important;
+}
+
+/* Select & input values: gray-700 → gray-900 (#111827) */
+.dashboard-shell:not(.dark-mode) [class~="text-gray-700"] {
+  color: #111827 !important;
+}
+
+/* Muted text (non-placeholder): gray-400 → gray-600 (#4b5563) */
+.dashboard-shell:not(.dark-mode) [class~="text-gray-400"] {
+  color: #4b5563 !important;
+}
+
+/* gray-300 muted text → gray-500 (#6b7280) */
+.dashboard-shell:not(.dark-mode) [class~="text-gray-300"] {
+  color: #6b7280 !important;
+}
+
+/* Slate variants */
+.dashboard-shell:not(.dark-mode) [class~="text-slate-400"] {
+  color: #4b5563 !important;
+}
+
+.dashboard-shell:not(.dark-mode) [class~="text-slate-500"] {
+  color: #374151 !important;
+}
+
+.dashboard-shell:not(.dark-mode) [class~="text-slate-700"] {
+  color: #111827 !important;
+}
+
+/* Keep placeholders light — override back to soft gray */
+.dashboard-shell:not(.dark-mode) input::placeholder,
+.dashboard-shell:not(.dark-mode) textarea::placeholder,
+.dashboard-shell:not(.dark-mode) select::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Keep form input text dark */
+.dashboard-shell:not(.dark-mode) input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.dashboard-shell:not(.dark-mode) select,
+.dashboard-shell:not(.dark-mode) textarea {
+  color: #111827 !important;
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE — scoped to .dashboard-shell only
+   ═══════════════════════════════════════════ */
+
+.dashboard-shell.dark-mode {
+  background-color: #0f172a !important;
+  background-image: none !important;
+  color: #e2e8f0 !important;
+  /* Tell the browser to render native form controls (number-input
+   * spinners, date / time pickers, select dropdown chevron, scrollbars)
+   * in their dark variant. Without this, those controls keep the OS
+   * light-mode chrome and pop as bright white widgets on dark surfaces
+   * (visible on the Adjust stock dialog's "New quantity" spinner). */
+  color-scheme: dark;
+}
+
+/* `.admin-shell.dark-mode` uses the same dark form controls. */
+.admin-shell.dark-mode {
+  color-scheme: dark;
+}
+
+/* ── Backgrounds ── */
+.dashboard-shell.dark-mode [class~="bg-white"],
+.dashboard-shell.dark-mode [class~="bg-white/90"],
+.dashboard-shell.dark-mode [class~="bg-white/80"] {
+  background-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-50"] {
+  background-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-100"] {
+  background-color: #334155 !important;
+}
+
+/* bg-gray-300 is the canonical "off" colour for toggle switches across
+ * the dashboard (Notifications panel, Settings tabs, sidebar collapse,
+ * etc.). Without a dark-mode override it glows near-white against the
+ * slate card body. Map to slate-600 so the off pill reads as a muted
+ * track that still has enough contrast against slate-800 cards.
+ * bg-gray-400 follows the same scale for slightly lighter accents
+ * (hover states, dot grids, dividers used as fillers). */
+.dashboard-shell.dark-mode [class~="bg-gray-300"] {
+  background-color: #475569 !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-400"] {
+  background-color: #64748b !important;
+}
+
+/* Slate-flavoured neutrals (heavily used on the Inventory page +
+ * anywhere else that follows the slate scale). Mirror the gray rules
+ * above so a card / table-head / icon background using slate-* lands
+ * on the same dark shade as its gray-* counterpart. Includes the
+ * Tailwind opacity variants `/40`..`/80` because nested cards
+ * (Inventory Product details, variant rows) tint the surface to
+ * separate inset content from its parent. */
+.dashboard-shell.dark-mode [class~="bg-slate-50"] {
+  background-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-50/40"] {
+  background-color: rgba(30, 41, 59, 0.4) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-50/50"] {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-50/60"] {
+  background-color: rgba(30, 41, 59, 0.6) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-50/70"] {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-50/80"] {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-100"] {
+  background-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-100/40"] {
+  background-color: rgba(51, 65, 85, 0.4) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-100/50"] {
+  background-color: rgba(51, 65, 85, 0.5) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-100/60"] {
+  background-color: rgba(51, 65, 85, 0.6) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-100/70"] {
+  background-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-100/80"] {
+  background-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-slate-200"] {
+  background-color: #475569 !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-slate-50"]:hover {
+  background-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-slate-100"]:hover {
+  background-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-50/70"] {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-50/30"] {
+  background-color: rgba(30, 41, 59, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-50/40"] {
+  background-color: rgba(30, 41, 59, 0.4) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-100/40"] {
+  background-color: rgba(51, 65, 85, 0.4) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-100/70"] {
+  background-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-100/30"] {
+  background-color: rgba(51, 65, 85, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-100/50"] {
+  background-color: rgba(51, 65, 85, 0.5) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-[#f6f9ff]"] {
+  background-color: #0f172a !important;
+}
+
+/* Analytics SLA chips keep their semantic tint in dark mode */
+.dashboard-shell.dark-mode .analytics-sla-chip {
+  border-color: rgba(71, 85, 105, 0.85) !important;
+}
+
+.dashboard-shell.dark-mode .analytics-sla-chip__label {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode .analytics-sla-chip__value {
+  color: #f8fafc !important;
+}
+
+.dashboard-shell.dark-mode .analytics-sla-chip--emerald {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+.dashboard-shell.dark-mode .analytics-sla-chip--blue {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+}
+
+.dashboard-shell.dark-mode .analytics-sla-chip--amber {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.28) !important;
+}
+
+/* Sidebar */
+.dashboard-shell.dark-mode aside {
+  background: linear-gradient(to bottom, #1e293b, #0f172a) !important;
+  background-image: linear-gradient(to bottom, #1e293b, #0f172a) !important;
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode aside .dashboard-nav-item:not(.dashboard-nav-active):hover {
+  background-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode aside .dashboard-nav-label {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode aside .dashboard-nav-icon {
+  color: #64748b !important;
+}
+
+.dashboard-shell.dark-mode aside .dashboard-nav-item:hover .dashboard-nav-icon {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode aside .dashboard-nav-item:hover .dashboard-nav-label {
+  color: #f1f5f9 !important;
+}
+
+/* Header */
+.dashboard-shell.dark-mode header {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-color: #334155 !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Main content area */
+.dashboard-shell.dark-mode .dashboard-content {
+  background-color: #0f172a !important;
+}
+
+/* ── Text colors ── */
+.dashboard-shell.dark-mode [class~="text-gray-900"] {
+  color: #f1f5f9 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-gray-800"] {
+  color: #e2e8f0 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-gray-700"] {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-gray-600"] {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-gray-500"] {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-gray-400"] {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-gray-300"] {
+  color: #64748b !important;
+}
+
+/* Slate text scale needs the same dark-mode treatment as gray.
+ * Without this, components using text-slate-900 (e.g. Inventory product
+ * name, stat-card values, In-stock count) stay nearly black against
+ * the slate-800 card body and become invisible. Mirror the gray scale:
+ * darker source class -> brighter dark-mode color.
+ */
+.dashboard-shell.dark-mode [class~="text-slate-900"] {
+  color: #f1f5f9 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-slate-800"] {
+  color: #e2e8f0 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-slate-700"] {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-slate-600"] {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-slate-400"] {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-slate-500"] {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-slate-300"] {
+  color: #64748b !important;
+}
+
+/* ── Accent text (links, "View all", "Open analytics") need to brighten in dark mode ── */
+.dashboard-shell.dark-mode [class~="text-[#2548AB]"] {
+  color: #93b4ff !important;
+  text-shadow: 0 0 8px rgba(147, 180, 255, 0.35);
+}
+
+.dashboard-shell.dark-mode [class~="text-[#2548AB]/50"] {
+  color: rgba(147, 180, 255, 0.7) !important;
+  text-shadow: 0 0 6px rgba(147, 180, 255, 0.25);
+}
+
+.dashboard-shell.dark-mode [class~="text-[#2548AB]/40"] {
+  color: rgba(147, 180, 255, 0.6) !important;
+  text-shadow: 0 0 6px rgba(147, 180, 255, 0.2);
+}
+
+.dashboard-shell.dark-mode [class~="hover:text-[#1a3278]"]:hover {
+  color: #c7d8ff !important;
+  text-shadow: 0 0 10px rgba(199, 216, 255, 0.45);
+}
+
+.dashboard-shell.dark-mode [class~="text-blue-600"],
+.dashboard-shell.dark-mode [class~="text-blue-700"] {
+  text-shadow: 0 0 8px rgba(96, 165, 250, 0.3);
+}
+
+.dashboard-shell.dark-mode [class~="text-emerald-600"],
+.dashboard-shell.dark-mode [class~="text-emerald-700"] {
+  text-shadow: 0 0 8px rgba(52, 211, 153, 0.3);
+}
+
+.dashboard-shell.dark-mode [class~="text-amber-600"],
+.dashboard-shell.dark-mode [class~="text-amber-700"] {
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
+}
+
+.dashboard-shell.dark-mode [class~="text-rose-600"],
+.dashboard-shell.dark-mode [class~="text-rose-700"] {
+  text-shadow: 0 0 8px rgba(251, 113, 133, 0.3);
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-[#2548AB]/5"]:hover {
+  background-color: rgba(147, 180, 255, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-[#2548AB]/20"] {
+  border-color: rgba(147, 180, 255, 0.3) !important;
+}
+
+/* ── Borders ── */
+.dashboard-shell.dark-mode [class~="border-gray-200"] {
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-gray-100"] {
+  /* The card body itself transforms to #1e293b (slate-800) in dark
+   * mode, so the original #1e293b border was invisible against it —
+   * cards on the dark page collapsed into a borderless block. Use
+   * slate-700 here (same shade as the border-gray-200 transform) so
+   * the card outline reads as a visible card edge. */
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-gray-200/60"] {
+  border-color: rgba(51, 65, 85, 0.6) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-gray-200/80"] {
+  border-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+/* Sidebar shell + header use the /90 opacity step; without this the
+ * brand divider and the rail's right edge rendered as a bright white
+ * line against the dark canvas. */
+.dashboard-shell.dark-mode [class~="border-gray-200/90"] {
+  border-color: rgba(51, 65, 85, 0.9) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-gray-50"] {
+  border-color: #1e293b !important;
+}
+
+/* Slate borders follow the same scale as gray. Inventory cards / table
+ * shells use border-slate-200 / border-slate-300; without an override
+ * they kept Tailwind's default light slate and stood out as bright
+ * outlines in dark mode. */
+.dashboard-shell.dark-mode [class~="border-slate-100"],
+.dashboard-shell.dark-mode [class~="border-slate-200"],
+.dashboard-shell.dark-mode [class~="border-slate-300"] {
+  border-color: #334155 !important;
+}
+
+/* ── Dividers ──
+ * Tailwind v4 changed the divide-* utility selector from `> * + *`
+ * (the v3 form, applies to all-but-first child) to `> :not(:last-child)`
+ * (applies to all-but-last child). The two select DIFFERENT children, so
+ * an override targeting only `> * + *` matches zero elements in v4 and
+ * the divider keeps Tailwind's default light gray, producing the white
+ * lines we saw on the Customer detail hero strip and Personal /
+ * Notifications panels in dark mode. We now set the color on ALL direct
+ * children — Tailwind itself still controls which side actually shows a
+ * border, so this is safe and version-agnostic.
+ */
+.dashboard-shell.dark-mode [class~="divide-gray-50"] > * {
+  border-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class~="divide-gray-100"] > *,
+.dashboard-shell.dark-mode [class~="divide-slate-100"] > * {
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="divide-gray-200"] > *,
+.dashboard-shell.dark-mode [class~="divide-gray-300"] > *,
+.dashboard-shell.dark-mode [class~="divide-slate-200"] > *,
+.dashboard-shell.dark-mode [class~="divide-slate-300"] > * {
+  border-color: #334155 !important;
+}
+
+/* ── Form inputs ── */
+.dashboard-shell.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.dashboard-shell.dark-mode select,
+.dashboard-shell.dark-mode textarea {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+.dashboard-shell.dark-mode input::placeholder,
+.dashboard-shell.dark-mode textarea::placeholder {
+  color: #475569 !important;
+}
+
+.dashboard-shell.dark-mode select option {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+.dashboard-shell.dark-mode input::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+}
+
+/* ── Shadows soften in dark ── */
+.dashboard-shell.dark-mode [class~="shadow-sm"] {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="shadow-xl"] {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dashboard-shell.dark-mode [class~="shadow-lg"] {
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ── Hover states ── */
+/* Cover every gray-50 hover opacity variant. Without the fractional
+ * variants (/30 … /80) these fall through to near-white Tailwind defaults
+ * while the text is already dimmed to a light colour for dark mode, leaving
+ * the hovered row's text unreadable (e.g. customer Active-orders / Recent-
+ * activity panels, DataTable rows). */
+.dashboard-shell.dark-mode [class~="hover:bg-gray-50"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-50/30"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-50/40"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-50/50"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-50/60"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-50/70"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-50/80"]:hover {
+  background-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-gray-100"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-100/40"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-100/50"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-100/60"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-gray-100/70"]:hover {
+  background-color: #475569 !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:text-gray-700"]:hover {
+  color: #e2e8f0 !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:text-gray-900"]:hover {
+  color: #f1f5f9 !important;
+}
+
+/* ── Stat cards (colored backgrounds) ── */
+.dashboard-shell.dark-mode [class~="bg-blue-50"] {
+  background-color: rgba(37, 99, 235, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-green-50"],
+.dashboard-shell.dark-mode [class~="bg-emerald-50"] {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-red-50"] {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-amber-50"],
+.dashboard-shell.dark-mode [class~="bg-yellow-50"] {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-violet-50"],
+.dashboard-shell.dark-mode [class~="bg-purple-50"] {
+  background-color: rgba(139, 92, 246, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-orange-50"] {
+  background-color: rgba(249, 115, 22, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-pink-50"],
+.dashboard-shell.dark-mode [class~="bg-rose-50"] {
+  background-color: rgba(236, 72, 153, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-sky-50"],
+.dashboard-shell.dark-mode [class~="bg-cyan-50"] {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-teal-50"] {
+  background-color: rgba(20, 184, 166, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-rose-50/50"] {
+  background-color: rgba(236, 72, 153, 0.1) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-red-50/50"] {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-red-50/60"] {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-red-50/80"] {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-red-100/70"] {
+  background-color: rgba(239, 68, 68, 0.24) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-red-100/70"]:hover {
+  background-color: rgba(239, 68, 68, 0.24) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-red-300"] {
+  border-color: rgba(239, 68, 68, 0.45) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-indigo-50"] {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-teal-50"],
+.dashboard-shell.dark-mode [class~="bg-cyan-50"] {
+  background-color: rgba(20, 184, 166, 0.15) !important;
+}
+
+/* ── Ring overrides ── */
+.dashboard-shell.dark-mode [class~="ring-gray-200"] {
+  --tw-ring-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="ring-gray-100"] {
+  --tw-ring-color: #1e293b !important;
+}
+
+/* ── Scrollbar in dark mode ── */
+.dashboard-shell.dark-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dashboard-shell.dark-mode ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.dashboard-shell.dark-mode ::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+
+.dashboard-shell.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dashboard-shell.dark-mode ::-webkit-scrollbar-corner {
+  background: #1e293b;
+}
+
+.dashboard-shell.dark-mode .routeit-datatable {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode .routeit-datatable table thead th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+  background-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode .routeit-datatable table tbody td {
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode .routeit-datatable table tbody tr {
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode .routeit-datatable table tbody tr:hover {
+  background-color: #334155 !important;
+}
+
+/* ── Dropdown/popover panels ── */
+.dashboard-shell.dark-mode [class~="bg-white/95"] {
+  background-color: rgba(30, 41, 59, 0.95) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-white/90"] {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-white/80"] {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* ── Placeholder text in gray-300 ── */
+.dashboard-shell.dark-mode [class~="placeholder:text-gray-300"]::placeholder,
+.dashboard-shell.dark-mode [class~="placeholder:text-gray-400"]::placeholder,
+.dashboard-shell.dark-mode [class~="placeholder-gray-400"]::placeholder {
+  color: #475569 !important;
+}
+
+/* ── Focus states ── */
+.dashboard-shell.dark-mode [class~="focus:bg-white"]:focus {
+  background-color: #1e293b !important;
+}
+
+/* ── Table specific ── */
+.dashboard-shell.dark-mode table thead {
+  background-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode table thead th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode table tbody tr {
+  border-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode table tbody tr:hover {
+  background-color: #1e293b !important;
+}
+
+/* ── Modal overlay ── */
+.dashboard-shell.dark-mode [class~="bg-gray-900/30"] {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-black/30"] {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ── Buttons: ensure text contrast ── */
+
+/* White/light buttons in dark mode get dark bg + light text */
+.dashboard-shell.dark-mode button[class~="bg-white"],
+.dashboard-shell.dark-mode a[class~="bg-white"] {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+.dashboard-shell.dark-mode button[class~="bg-gray-50"],
+.dashboard-shell.dark-mode a[class~="bg-gray-50"] {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode button[class~="bg-gray-100"],
+.dashboard-shell.dark-mode a[class~="bg-gray-100"] {
+  background-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Outline / ghost buttons with text-gray */
+.dashboard-shell.dark-mode button[class~="text-gray-600"] {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode button[class~="text-gray-700"] {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode button[class~="text-gray-500"] {
+  color: #94a3b8 !important;
+}
+
+/* Ensure primary accent buttons keep white text */
+.dashboard-shell.dark-mode button[class~="bg-[#2548AB]"],
+.dashboard-shell.dark-mode a[class~="bg-[#2548AB]"] {
+  color: #ffffff !important;
+}
+
+.dashboard-shell.dark-mode button[class~="bg-slate-900"],
+.dashboard-shell.dark-mode a[class~="bg-slate-900"],
+.dashboard-shell.dark-mode button[class~="bg-gray-900"],
+.dashboard-shell.dark-mode a[class~="bg-gray-900"] {
+  color: #ffffff !important;
+}
+
+/* Hover states for buttons */
+.dashboard-shell.dark-mode button[class~="hover:bg-gray-50"]:hover {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.dashboard-shell.dark-mode button[class~="hover:bg-gray-100"]:hover {
+  background-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+/* ── Status badges: ensure readability ── */
+.dashboard-shell.dark-mode [class~="bg-blue-100"] {
+  background-color: rgba(37, 99, 235, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-green-100"],
+.dashboard-shell.dark-mode [class~="bg-emerald-100"] {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-red-100"] {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-amber-100"],
+.dashboard-shell.dark-mode [class~="bg-yellow-100"] {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-200"] {
+  background-color: #334155 !important;
+}
+
+/* ── Tab/pill active states (non-accent) ── */
+.dashboard-shell.dark-mode [class~="bg-gray-900"] {
+  background-color: #0f172a !important;
+}
+
+/* Dark mode for authenticated admin shell */
+.admin-shell.dark-mode {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+.admin-shell.dark-mode [class~="bg-slate-100"] {
+  background-color: #0f172a !important;
+}
+
+.admin-shell.dark-mode [class~="bg-white"] {
+  background-color: #1e293b !important;
+}
+
+.admin-shell.dark-mode [class~="text-slate-900"] {
+  color: #f1f5f9 !important;
+}
+
+.admin-shell.dark-mode [class~="text-slate-600"] {
+  color: #94a3b8 !important;
+}
+
+.admin-shell.dark-mode [class~="text-slate-400"] {
+  color: #64748b !important;
+}
+
+.admin-shell.dark-mode [class~="border-slate-200"] {
+  border-color: #334155 !important;
+}
+
+.admin-shell.dark-mode aside {
+  background-color: #0b1220 !important;
+  border-color: #334155 !important;
+}
+
+.admin-shell.dark-mode aside [class~="bg-slate-100"] {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.admin-shell.dark-mode aside [class~="hover:bg-slate-800"]:hover {
+  background-color: #1e293b !important;
+}
+
+.admin-shell.dark-mode .routeit-datatable {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+}
+
+.admin-shell.dark-mode .routeit-datatable table thead th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+.admin-shell.dark-mode .routeit-datatable table tbody tr {
+  border-color: #1e293b !important;
+}
+
+.admin-shell.dark-mode .routeit-datatable table tbody tr:hover {
+  background-color: #1e293b !important;
+}
+
+.admin-shell.dark-mode .routeit-datatable button[class~="bg-[#2548AB]"],
+.admin-shell.dark-mode .routeit-datatable a[class~="bg-[#2548AB]"] {
+  color: #ffffff !important;
+}
+
+/* ── Gradient cards (stat cards with colored gradients keep their colors) ── */
+
+/* ── Main content area gradient ── */
+.dashboard-shell.dark-mode .dashboard-content {
+  background: #0f172a !important;
+  background-image: none !important;
+}
+
+/* ── Shell background ── */
+.dashboard-shell.dark-mode[class~="bg-[#f6f9ff]"] {
+  background-color: #0f172a !important;
+}
+
+/* ── Extra background shades ── */
+.dashboard-shell.dark-mode [class~="bg-[#fafbfc]"] {
+  background-color: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-50/60"] {
+  background-color: rgba(30, 41, 59, 0.6) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-100/70"] {
+  background-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-100/80"] {
+  background-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-indigo-50/60"] {
+  background-color: rgba(99, 102, 241, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-indigo-50/40"],
+.dashboard-shell.dark-mode [class~="bg-blue-50/40"] {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-blue-50/60"] {
+  background-color: rgba(37, 99, 235, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-blue-50/70"] {
+  background-color: rgba(37, 99, 235, 0.14) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-blue-50/50"] {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-50/50"] {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-50/80"] {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-amber-50/70"] {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-amber-50/50"] {
+  background-color: rgba(30, 41, 59, 0.45) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-rose-50/50"] [class~="text-gray-500"],
+.dashboard-shell.dark-mode [class~="bg-amber-50/50"] [class~="text-gray-500"],
+.dashboard-shell.dark-mode [class~="bg-blue-50/50"] [class~="text-gray-500"],
+.dashboard-shell.dark-mode [class~="bg-emerald-50/50"] [class~="text-gray-500"] {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-rose-50/50"] [class~="text-gray-400"],
+.dashboard-shell.dark-mode [class~="bg-amber-50/50"] [class~="text-gray-400"],
+.dashboard-shell.dark-mode [class~="bg-blue-50/50"] [class~="text-gray-400"],
+.dashboard-shell.dark-mode [class~="bg-emerald-50/50"] [class~="text-gray-400"] {
+  color: #94a3b8 !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-emerald-50/70"] {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-emerald-50/50"] {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-emerald-200/60"] {
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-gray-200"],
+.dashboard-shell.dark-mode [class~="bg-gray-200/60"] {
+  background-color: #334155 !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-gray-300"] {
+  border-color: #475569 !important;
+}
+
+/* ── Gradient overrides ── */
+.dashboard-shell.dark-mode [class*="from-gray-50"] {
+  --tw-gradient-from: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class*="to-white"] {
+  --tw-gradient-to: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class*="via-white"] {
+  --tw-gradient-via: #1e293b !important;
+  --tw-gradient-to: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class*="to-gray-50"] {
+  --tw-gradient-to: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-white"] {
+  --tw-gradient-from: #1e293b !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-blue-50"] {
+  --tw-gradient-from: rgba(37, 99, 235, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-emerald-50"] {
+  --tw-gradient-from: rgba(16, 185, 129, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-amber-50"] {
+  --tw-gradient-from: rgba(245, 158, 11, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-red-50"] {
+  --tw-gradient-from: rgba(239, 68, 68, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-violet-50"] {
+  --tw-gradient-from: rgba(139, 92, 246, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-rose-50"] {
+  --tw-gradient-from: rgba(236, 72, 153, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-orange-50"] {
+  --tw-gradient-from: rgba(249, 115, 22, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-purple-50"] {
+  --tw-gradient-from: rgba(139, 92, 246, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-cyan-50"] {
+  --tw-gradient-from: rgba(20, 184, 166, 0.12) !important;
+}
+
+.dashboard-shell.dark-mode [class*="from-teal-50"] {
+  --tw-gradient-from: rgba(20, 184, 166, 0.12) !important;
+}
+
+/* ── Colored border overrides ── */
+.dashboard-shell.dark-mode [class~="border-gray-100/60"] {
+  border-color: rgba(51, 65, 85, 0.6) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-gray-100/80"] {
+  border-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-blue-100"] {
+  border-color: rgba(37, 99, 235, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-blue-200"] {
+  border-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-emerald-200"] {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-amber-200"] {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-red-200"] {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-rose-200"] {
+  border-color: rgba(236, 72, 153, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-violet-200"] {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-orange-200"] {
+  border-color: rgba(249, 115, 22, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-indigo-200"] {
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-pink-200"] {
+  border-color: rgba(236, 72, 153, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-sky-200"] {
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-cyan-200"] {
+  border-color: rgba(6, 182, 212, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-teal-200"] {
+  border-color: rgba(20, 184, 166, 0.3) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-amber-100"] {
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="border-emerald-100"] {
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* ── Dashed borders (upload area etc.) ── */
+.dashboard-shell.dark-mode [class~="border-dashed"] {
+  border-color: #475569 !important;
+}
+
+/* ── SVG hardcoded stroke fix ── */
+.dashboard-shell.dark-mode svg circle[stroke="#e5e7eb"] {
+  stroke: #334155 !important;
+}
+
+/* ── White/light text on colored badges — keep readable ── */
+.dashboard-shell.dark-mode [class~="text-blue-700"] {
+  color: #60a5fa !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-emerald-700"] {
+  color: #34d399 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-amber-700"],
+.dashboard-shell.dark-mode [class~="text-yellow-700"] {
+  color: #fbbf24 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-red-700"],
+.dashboard-shell.dark-mode [class~="text-rose-700"] {
+  color: #f87171 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-violet-700"],
+.dashboard-shell.dark-mode [class~="text-purple-700"] {
+  color: #a78bfa !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-orange-700"] {
+  color: #fb923c !important;
+}
+
+/* Tinted-pill colours that were missing dark-mode treatment: the
+ * Delivery hub / Warehouse location badges (indigo), accent dots in
+ * various status surfaces (sky / cyan / teal / pink). Without these,
+ * the text-X-700 stays its dark light-mode shade on the now-dark
+ * tinted bg and is unreadable. */
+.dashboard-shell.dark-mode [class~="text-indigo-600"],
+.dashboard-shell.dark-mode [class~="text-indigo-700"] {
+  color: #a5b4fc !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-pink-600"],
+.dashboard-shell.dark-mode [class~="text-pink-700"] {
+  color: #f9a8d4 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-sky-600"],
+.dashboard-shell.dark-mode [class~="text-sky-700"] {
+  color: #7dd3fc !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-cyan-600"],
+.dashboard-shell.dark-mode [class~="text-cyan-700"] {
+  color: #67e8f9 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-teal-600"],
+.dashboard-shell.dark-mode [class~="text-teal-700"] {
+  color: #5eead4 !important;
+}
+
+/* ── Colored text 600 shades ── */
+.dashboard-shell.dark-mode [class~="text-blue-600"] {
+  color: #60a5fa !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-emerald-600"],
+.dashboard-shell.dark-mode [class~="text-green-600"] {
+  color: #34d399 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-amber-600"],
+.dashboard-shell.dark-mode [class~="text-yellow-600"] {
+  color: #fbbf24 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-red-600"] {
+  color: #f87171 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-rose-600"] {
+  color: #fb7185 !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-violet-600"],
+.dashboard-shell.dark-mode [class~="text-purple-600"] {
+  color: #a78bfa !important;
+}
+
+.dashboard-shell.dark-mode [class~="text-orange-600"] {
+  color: #fb923c !important;
+}
+
+/* ── Hover on colored 50 backgrounds ── */
+.dashboard-shell.dark-mode [class~="hover:bg-red-50"]:hover {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-emerald-50"]:hover {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-blue-50"]:hover {
+  background-color: rgba(37, 99, 235, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-amber-50"]:hover {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-violet-50"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-purple-50"]:hover {
+  background-color: rgba(139, 92, 246, 0.15) !important;
+}
+
+/* Native date / time / datetime-local pickers paint their popup UI
+ * directly from the user-agent and only honour the `color-scheme`
+ * property set on the input itself - inheriting it from a parent
+ * sometimes doesn't take effect for the popup. Force color-scheme on
+ * every date / time-shaped input in dark mode so Chrome (and other
+ * UAs) paint the calendar dropdown + time spinner with the full dark
+ * variant (dark calendar cells, dark hour columns, etc.) instead of
+ * the half-light fallback. */
+.dashboard-shell.dark-mode input[type="date"],
+.dashboard-shell.dark-mode input[type="time"],
+.dashboard-shell.dark-mode input[type="datetime-local"],
+.dashboard-shell.dark-mode input[type="month"],
+.dashboard-shell.dark-mode input[type="week"],
+.dashboard-shell.dark-mode select {
+  color-scheme: dark;
+}
+
+/* Native <select> popup options. Browsers paint the option list
+ * outside the document - color-scheme on the select usually handles
+ * it, but Chrome on some surfaces still renders option rows in light
+ * chrome. Force a dark background + light text so the dropdown list
+ * blends with the dark dashboard. The <option> elements themselves
+ * are the only place this can be applied. */
+.dashboard-shell.dark-mode select option {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+/* The currently-selected option (and the keyboard-focused row) gets
+ * Chrome's bright OS-accent highlight by default - on Windows that's
+ * a near-cyan that clashes with the dark dropdown. Dim it to a muted
+ * brand-blue tint that still reads as "selected" but doesn't glow. */
+.dashboard-shell.dark-mode select option:checked,
+.dashboard-shell.dark-mode select option:hover {
+  background-color: #2548AB;
+  color: #ffffff;
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE — portal-safe overrides
+   ═══════════════════════════════════════════
+ *
+ * `.dashboard-shell.dark-mode` only matches descendants of the
+ * dashboard shell, but several modals (the Schedule-this-order
+ * picker on Advanced Create Order, plus other createPortal modals)
+ * render straight onto `document.body` and escape that scope. The
+ * dark-mode utility already mirrors a `routeit-auth-dark` class onto
+ * `<body>` whenever dark mode is on, so we can reuse it as the
+ * ancestor for portaled content. Mirror the key overrides here so
+ * portaled modals look consistent with the rest of the dark UI.
+ */
+.routeit-auth-dark [class~="bg-white"],
+.routeit-auth-dark [class~="bg-white/95"],
+.routeit-auth-dark [class~="bg-white/90"],
+.routeit-auth-dark [class~="bg-white/80"] {
+  background-color: #1e293b !important;
+  color: #e2e8f0;
+}
+
+.routeit-auth-dark [class~="bg-gray-50"] {
+  background-color: #1e293b !important;
+}
+
+.routeit-auth-dark [class~="bg-gray-100"] {
+  background-color: #334155 !important;
+}
+
+.routeit-auth-dark [class~="bg-slate-50"] {
+  background-color: #1e293b !important;
+}
+
+.routeit-auth-dark [class~="bg-slate-100"] {
+  background-color: #334155 !important;
+}
+
+.routeit-auth-dark [class~="text-gray-900"] {
+  color: #f1f5f9 !important;
+}
+
+.routeit-auth-dark [class~="text-gray-800"] {
+  color: #e2e8f0 !important;
+}
+
+.routeit-auth-dark [class~="text-gray-700"] {
+  color: #cbd5e1 !important;
+}
+
+.routeit-auth-dark [class~="text-gray-600"] {
+  color: #cbd5e1 !important;
+}
+
+.routeit-auth-dark [class~="text-gray-500"] {
+  color: #94a3b8 !important;
+}
+
+.routeit-auth-dark [class~="text-gray-400"] {
+  color: #94a3b8 !important;
+}
+
+.routeit-auth-dark [class~="text-slate-900"] {
+  color: #f1f5f9 !important;
+}
+
+.routeit-auth-dark [class~="text-slate-700"] {
+  color: #cbd5e1 !important;
+}
+
+.routeit-auth-dark [class~="text-slate-600"] {
+  color: #cbd5e1 !important;
+}
+
+.routeit-auth-dark [class~="text-slate-500"],
+.routeit-auth-dark [class~="text-slate-400"] {
+  color: #94a3b8 !important;
+}
+
+.routeit-auth-dark [class~="border-gray-100"],
+.routeit-auth-dark [class~="border-gray-200"],
+.routeit-auth-dark [class~="border-slate-100"],
+.routeit-auth-dark [class~="border-slate-200"] {
+  border-color: #334155 !important;
+}
+
+.routeit-auth-dark [class~="hover:bg-gray-50"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-50/30"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-50/40"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-50/50"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-50/60"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-50/70"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-50/80"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-100"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-100/40"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-100/50"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-100/60"]:hover,
+.routeit-auth-dark [class~="hover:bg-gray-100/70"]:hover {
+  background-color: #334155 !important;
+}
+
+/* Inputs / selects inside portaled modals */
+.routeit-auth-dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.routeit-auth-dark select,
+.routeit-auth-dark textarea {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Browser autofill keeps a light background (and dark text) by default,
+ * which made signed-in email/password fields look light on the dark auth
+ * card. Repaint the autofilled state to match the dark inputs. */
+.routeit-auth-dark input:-webkit-autofill,
+.routeit-auth-dark input:-webkit-autofill:hover,
+.routeit-auth-dark input:-webkit-autofill:focus,
+.routeit-auth-dark input:-webkit-autofill:active {
+  -webkit-text-fill-color: #e2e8f0 !important;
+  -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+  caret-color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Placeholders need a mid tone so they read against the dark inputs. */
+.routeit-auth-dark input::placeholder,
+.routeit-auth-dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Input/label text shade not covered by the slate text rules above. */
+.routeit-auth-dark [class~="text-slate-800"] {
+  color: #e2e8f0 !important;
+}
+
+/* Segmented tabs (Email / Phone): the light slate track + white active
+ * pill clash with the dark auth card. Give the track a dark surface, the
+ * active segment the brand accent, and inactive a muted label. Covers the
+ * dashboard / admin shells too (they share the component). */
+.routeit-auth-dark [data-segmented-tabs],
+.dashboard-shell.dark-mode [data-segmented-tabs],
+.admin-shell.dark-mode [data-segmented-tabs] {
+  background-color: #0f172a !important;
+}
+.routeit-auth-dark [data-segmented-tabs] [data-active="true"],
+.dashboard-shell.dark-mode [data-segmented-tabs] [data-active="true"],
+.admin-shell.dark-mode [data-segmented-tabs] [data-active="true"] {
+  background-color: #2548AB !important;
+  color: #ffffff !important;
+}
+.routeit-auth-dark [data-segmented-tabs] [data-active="false"],
+.dashboard-shell.dark-mode [data-segmented-tabs] [data-active="false"],
+.admin-shell.dark-mode [data-segmented-tabs] [data-active="false"] {
+  color: #94a3b8 !important;
+}
+
+.routeit-auth-dark select option {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+.routeit-auth-dark select option:checked,
+.routeit-auth-dark select option:hover {
+  background-color: #2548AB;
+  color: #ffffff;
+}
+
+/* Toggle dot exception: every role="switch" toggle (button- or span-based,
+ * including the shared ToggleSwitch) uses a white `<span>` as the sliding dot.
+ * The global bg-white -> slate dark-mode rewrite was also rewriting the dot,
+ * making it disappear inside the track. Force the dot to stay white in dark
+ * mode so the toggle matches its light-mode look. */
+.dashboard-shell.dark-mode [role="switch"] > span[class~="bg-white"],
+.admin-shell.dark-mode [role="switch"] > span[class~="bg-white"],
+.routeit-auth-dark [role="switch"] > span[class~="bg-white"] {
+  background-color: #ffffff !important;
+}
+
+/* Analytics charts (Recharts) colour their axis labels, data labels, legend
+ * and grid via inline light-mode greys (#9ca3af / #374151 / #f3f4f6), set as
+ * SVG attributes that class-based dark overrides can't reach. They vanish or
+ * read too dark on the dark cards. Override the fills/strokes in dark mode so
+ * the chart text stays legible. Pie segment labels keep their own white halo,
+ * so they're left untouched. */
+.dashboard-shell.dark-mode .recharts-cartesian-axis-tick-value,
+.dashboard-shell.dark-mode .recharts-cartesian-axis-tick-value tspan,
+.dashboard-shell.dark-mode .recharts-label-list .recharts-text,
+.admin-shell.dark-mode .recharts-cartesian-axis-tick-value,
+.admin-shell.dark-mode .recharts-cartesian-axis-tick-value tspan,
+.admin-shell.dark-mode .recharts-label-list .recharts-text {
+  fill: #cbd5e1 !important;
+}
+.dashboard-shell.dark-mode .recharts-cartesian-grid line,
+.dashboard-shell.dark-mode .recharts-cartesian-axis line,
+.admin-shell.dark-mode .recharts-cartesian-grid line,
+.admin-shell.dark-mode .recharts-cartesian-axis line {
+  stroke: #334155 !important;
+}
+.dashboard-shell.dark-mode .recharts-legend-item-text,
+.admin-shell.dark-mode .recharts-legend-item-text {
+  color: #cbd5e1 !important;
+}
+
+/* Dark-mode scrollbars. `color-scheme: dark` covers most native
+ * scrollbars but some embedded scroll containers (the country picker
+ * dropdown, long lists inside popovers) still paint the
+ * default-light track + thumb. Force a consistent dark scrollbar
+ * across every descendant of the dark-mode shell. */
+.dashboard-shell.dark-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dashboard-shell.dark-mode ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.dashboard-shell.dark-mode ::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+
+.dashboard-shell.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Firefox + standards-track scrollbar-color. */
+.dashboard-shell.dark-mode {
+  scrollbar-color: #64748b #1e293b;
+}
+
+/* Portaled scroll containers — the LocationSelect country/state/city
+ * pickers and any popover/dropdown rendered to document.body — live
+ * OUTSIDE `.dashboard-shell`, so the shell-scoped scrollbar rules above
+ * never reach them and they paint a default light thumb (the white
+ * "scroll ball" reported in dark mode). `.routeit-auth-dark` sits on
+ * <html>/<body>, so it is an ancestor of every scroll container —
+ * portaled or not — and fixes the scrollbar everywhere in dark mode. */
+.routeit-auth-dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.routeit-auth-dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+.routeit-auth-dark ::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+.routeit-auth-dark ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.routeit-auth-dark ::-webkit-scrollbar-corner {
+  background: #1e293b;
+}
+.routeit-auth-dark {
+  scrollbar-color: #64748b #1e293b;
+}
+
+/* Settings -> Business profile -> Profile colours preview.
+ * The Link-text preview applies the merchant's chosen primary colour
+ * via inline `style={{ color }}`, which is usually a dark brand shade
+ * (e.g. #2548AB) - readable on the white customer-facing page it
+ * previews, but invisible against the dark dashboard shell. Force a
+ * neutral light colour in dark mode so the preview stays legible
+ * without obscuring the chosen brand colour everywhere else it's
+ * rendered (the Primary / Accent buttons + Badge still display the
+ * real picked colour because they paint it as a background, not as
+ * text). */
+.dashboard-shell.dark-mode [data-profile-preview-link] {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-rose-50"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-pink-50"]:hover {
+  background-color: rgba(236, 72, 153, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-sky-50"]:hover,
+.dashboard-shell.dark-mode [class~="hover:bg-cyan-50"]:hover {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-orange-50"]:hover {
+  background-color: rgba(249, 115, 22, 0.15) !important;
+}
+
+.dashboard-shell.dark-mode [class~="hover:bg-indigo-50"]:hover {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Placeholder text ── */
+.dashboard-shell.dark-mode [class~="placeholder:text-gray-300"]::placeholder {
+  color: #475569 !important;
+}
+
+/* ── Focus ring overrides ── */
+.dashboard-shell.dark-mode [class*="focus:ring-[#2548AB]"]:focus {
+  --tw-ring-color: rgb(var(--dash-accent-rgb) / 0.4) !important;
+}
+
+.dashboard-shell.dark-mode [class*="focus:border-[#2548AB]"]:focus {
+  border-color: rgb(var(--dash-accent-rgb) / 0.5) !important;
+}
+
+/* ── Card shadows softer in dark ── */
+.dashboard-shell.dark-mode [class~="shadow-md"] {
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ── White ring for notification badge ── */
+.dashboard-shell.dark-mode [class~="ring-white"] {
+  --tw-ring-color: #1e293b !important;
+}
+
+/* ── Colored 100 backgrounds ── */
+.dashboard-shell.dark-mode [class~="bg-violet-100"],
+.dashboard-shell.dark-mode [class~="bg-purple-100"] {
+  background-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-orange-100"] {
+  background-color: rgba(249, 115, 22, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-cyan-100"],
+.dashboard-shell.dark-mode [class~="bg-teal-100"] {
+  background-color: rgba(20, 184, 166, 0.2) !important;
+}
+
+.dashboard-shell.dark-mode [class~="bg-rose-100"],
+.dashboard-shell.dark-mode [class~="bg-pink-100"] {
+  background-color: rgba(236, 72, 153, 0.2) !important;
+}
+
+/* ── Transition smoothness ── */
+.dashboard-shell,
+.admin-shell {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dashboard-shell *,
+.admin-shell * {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* ---- White-label accent, the rest of the Routeit-blue utilities ----
+ * The overrides above re-colour the utilities the merchant dashboard uses.
+ * The customer portal and the tenant sign-in pages (`.brand-shell`, themed
+ * from the merchant's tenant-config branding) also lean on the ring, hover
+ * and group-hover variants, so those follow the accent here too. */
+:is(.dashboard-shell, .brand-shell) [class~="hover:bg-[#2548AB]/10"]:hover {
+  background-color: rgb(var(--dash-accent-rgb) / 0.1) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="hover:text-[#2548AB]"]:hover,
+:is(.dashboard-shell, .brand-shell) .group:hover [class~="group-hover:text-[#2548AB]"] {
+  color: var(--dash-accent) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="hover:border-[#2548AB]/25"]:hover {
+  border-color: rgb(var(--dash-accent-rgb) / 0.25) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="hover:border-[#2548AB]/40"]:hover {
+  border-color: rgb(var(--dash-accent-rgb) / 0.4) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="ring-[#2548AB]/15"] {
+  --tw-ring-color: rgb(var(--dash-accent-rgb) / 0.15) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="focus:ring-[#2548AB]/10"]:focus {
+  --tw-ring-color: rgb(var(--dash-accent-rgb) / 0.1) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="focus:ring-[#2548AB]/15"]:focus {
+  --tw-ring-color: rgb(var(--dash-accent-rgb) / 0.15) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="focus:ring-[#2548AB]/20"]:focus {
+  --tw-ring-color: rgb(var(--dash-accent-rgb) / 0.2) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="focus:ring-[#2548AB]/30"]:focus {
+  --tw-ring-color: rgb(var(--dash-accent-rgb) / 0.3) !important;
+}
+
+:is(.dashboard-shell, .brand-shell) [class~="focus-visible:ring-offset-[#2548AB]"]:focus-visible {
+  --tw-ring-offset-color: var(--dash-accent) !important;
+}
+
+/* Google website translator (services/siteTranslate.ts). The widget is driven
+   from our own menu in the page header, so its banner, tooltip and the page
+   offset it adds are hidden; the visible credit is "Translated by Google" in
+   the footer. */
+/* Kept in the page but out of sight. Fixed and clipped, never pushed off to
+   one side: an off-screen box makes a right-to-left page (Arabic) scroll
+   sideways into empty space. */
+#routeit-google-translate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+body > .skiptranslate,
+iframe.skiptranslate,
+.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+/* Google pushes the page down by the banner height with an inline style. */
+body {
+  top: 0 !important;
+}
+
+/* The hover highlight Google paints on translated text. */
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Google wraps text in <font>; keep it from changing how text is laid out. */
+font {
+  vertical-align: inherit;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Routeit - Real-Time Delivery Management",
+  "description": "A modern, professional landing page for Routeit, featuring real-time delivery management services, partner opportunities, and an AI-powered support chatbot.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
